@@ -51,6 +51,56 @@ class Binding extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated string members = 2 [json_name = "members"];</code>
      */
     private $members;
+    /**
+     * A condition that limits when the binding grants its role. The binding
+     * applies to a permission check only when `condition.expression`, a CEL
+     * expression, evaluates to `true` for that check. A condition never adds
+     * permissions that the role does not have.
+     * A binding without a condition grants its role unconditionally.
+     * The expression can use these variables:
+     * * `request.time` (timestamp): when the check is made, such as
+     *   `request.time < timestamp("2027-01-01T00:00:00Z")`.
+     * * `principal` (string): the identity being checked. For a user or a
+     *   service account it is its unique ID, a lowercase UUID. For a
+     *   federated workload it is
+     *   `sts.cbws.cloud/projects/{project}/workloadIdentityPools/{pool}/subject/{subject}`.
+     * * `resource.name` (string): the full resource name of the resource
+     *   being checked, such as
+     *   `//compute.cbws.cloud/projects/my-project/machines/my-machine`. The
+     *   resource can be the one the policy is on or one under it, so
+     *   `resource.name.startsWith(...)` limits a binding to part of what the
+     *   policy reaches.
+     * * `resource.service` (string): the service part of `resource.name`,
+     *   such as `compute.cbws.cloud`.
+     * * `resource.type` (string): the type of the resource, such as
+     *   `compute.cbws.cloud/Machine`. Empty for a resource whose service does
+     *   not record it.
+     * * `resource.attributes` (map of string to string): facts that the
+     *   resource's service records about it. Empty for a resource whose
+     *   service records none.
+     * * `workload.attributes` (map of string to string): for a federated
+     *   workload, the attributes that its workload identity provider's
+     *   attribute mapping produced. Empty for any other identity, and for a
+     *   check made for a service account that the workload acts as.
+     * Test a map key with `in` before you read it, such as
+     * `"env" in workload.attributes && workload.attributes["env"] == "prod"`.
+     * Reading a key that is not there is an error, and an error denies.
+     * A set refuses with INVALID_ARGUMENT a condition whose expression is
+     * empty, longer than 1024 bytes, does not compile, or does not return
+     * a boolean, and one that sets `location`. `title` is at most 255
+     * characters and `description` at most 1024. An expression that is too
+     * costly to evaluate is refused too.
+     * A policy that is read back includes the condition of each binding that
+     * has one. When a set carries no binding with a condition, the stored
+     * bindings that have one are kept, and the set replaces only the bindings
+     * without one. A client that does not know this field can therefore write
+     * back a policy without removing a condition or the binding it limits.
+     * When a set carries at least one binding with a condition, it replaces
+     * every binding, with or without a condition.
+     *
+     * Generated from protobuf field <code>.google.type.Expr condition = 4 [json_name = "condition"];</code>
+     */
+    protected $condition = null;
 
     /**
      * Constructor.
@@ -81,6 +131,52 @@ class Binding extends \Google\Protobuf\Internal\Message
      *           A member whose email address is unknown, or whose kind does not match
      *           its prefix, fails with FAILED_PRECONDITION. Any other form fails with
      *           INVALID_ARGUMENT.
+     *     @type \Google\Type\Expr $condition
+     *           A condition that limits when the binding grants its role. The binding
+     *           applies to a permission check only when `condition.expression`, a CEL
+     *           expression, evaluates to `true` for that check. A condition never adds
+     *           permissions that the role does not have.
+     *           A binding without a condition grants its role unconditionally.
+     *           The expression can use these variables:
+     *           * `request.time` (timestamp): when the check is made, such as
+     *             `request.time < timestamp("2027-01-01T00:00:00Z")`.
+     *           * `principal` (string): the identity being checked. For a user or a
+     *             service account it is its unique ID, a lowercase UUID. For a
+     *             federated workload it is
+     *             `sts.cbws.cloud/projects/{project}/workloadIdentityPools/{pool}/subject/{subject}`.
+     *           * `resource.name` (string): the full resource name of the resource
+     *             being checked, such as
+     *             `//compute.cbws.cloud/projects/my-project/machines/my-machine`. The
+     *             resource can be the one the policy is on or one under it, so
+     *             `resource.name.startsWith(...)` limits a binding to part of what the
+     *             policy reaches.
+     *           * `resource.service` (string): the service part of `resource.name`,
+     *             such as `compute.cbws.cloud`.
+     *           * `resource.type` (string): the type of the resource, such as
+     *             `compute.cbws.cloud/Machine`. Empty for a resource whose service does
+     *             not record it.
+     *           * `resource.attributes` (map of string to string): facts that the
+     *             resource's service records about it. Empty for a resource whose
+     *             service records none.
+     *           * `workload.attributes` (map of string to string): for a federated
+     *             workload, the attributes that its workload identity provider's
+     *             attribute mapping produced. Empty for any other identity, and for a
+     *             check made for a service account that the workload acts as.
+     *           Test a map key with `in` before you read it, such as
+     *           `"env" in workload.attributes && workload.attributes["env"] == "prod"`.
+     *           Reading a key that is not there is an error, and an error denies.
+     *           A set refuses with INVALID_ARGUMENT a condition whose expression is
+     *           empty, longer than 1024 bytes, does not compile, or does not return
+     *           a boolean, and one that sets `location`. `title` is at most 255
+     *           characters and `description` at most 1024. An expression that is too
+     *           costly to evaluate is refused too.
+     *           A policy that is read back includes the condition of each binding that
+     *           has one. When a set carries no binding with a condition, the stored
+     *           bindings that have one are kept, and the set replaces only the bindings
+     *           without one. A client that does not know this field can therefore write
+     *           back a policy without removing a condition or the binding it limits.
+     *           When a set carries at least one binding with a condition, it replaces
+     *           every binding, with or without a condition.
      * }
      */
     public function __construct($data = NULL) {
@@ -196,6 +292,130 @@ class Binding extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
         $this->members = $arr;
+
+        return $this;
+    }
+
+    /**
+     * A condition that limits when the binding grants its role. The binding
+     * applies to a permission check only when `condition.expression`, a CEL
+     * expression, evaluates to `true` for that check. A condition never adds
+     * permissions that the role does not have.
+     * A binding without a condition grants its role unconditionally.
+     * The expression can use these variables:
+     * * `request.time` (timestamp): when the check is made, such as
+     *   `request.time < timestamp("2027-01-01T00:00:00Z")`.
+     * * `principal` (string): the identity being checked. For a user or a
+     *   service account it is its unique ID, a lowercase UUID. For a
+     *   federated workload it is
+     *   `sts.cbws.cloud/projects/{project}/workloadIdentityPools/{pool}/subject/{subject}`.
+     * * `resource.name` (string): the full resource name of the resource
+     *   being checked, such as
+     *   `//compute.cbws.cloud/projects/my-project/machines/my-machine`. The
+     *   resource can be the one the policy is on or one under it, so
+     *   `resource.name.startsWith(...)` limits a binding to part of what the
+     *   policy reaches.
+     * * `resource.service` (string): the service part of `resource.name`,
+     *   such as `compute.cbws.cloud`.
+     * * `resource.type` (string): the type of the resource, such as
+     *   `compute.cbws.cloud/Machine`. Empty for a resource whose service does
+     *   not record it.
+     * * `resource.attributes` (map of string to string): facts that the
+     *   resource's service records about it. Empty for a resource whose
+     *   service records none.
+     * * `workload.attributes` (map of string to string): for a federated
+     *   workload, the attributes that its workload identity provider's
+     *   attribute mapping produced. Empty for any other identity, and for a
+     *   check made for a service account that the workload acts as.
+     * Test a map key with `in` before you read it, such as
+     * `"env" in workload.attributes && workload.attributes["env"] == "prod"`.
+     * Reading a key that is not there is an error, and an error denies.
+     * A set refuses with INVALID_ARGUMENT a condition whose expression is
+     * empty, longer than 1024 bytes, does not compile, or does not return
+     * a boolean, and one that sets `location`. `title` is at most 255
+     * characters and `description` at most 1024. An expression that is too
+     * costly to evaluate is refused too.
+     * A policy that is read back includes the condition of each binding that
+     * has one. When a set carries no binding with a condition, the stored
+     * bindings that have one are kept, and the set replaces only the bindings
+     * without one. A client that does not know this field can therefore write
+     * back a policy without removing a condition or the binding it limits.
+     * When a set carries at least one binding with a condition, it replaces
+     * every binding, with or without a condition.
+     *
+     * Generated from protobuf field <code>.google.type.Expr condition = 4 [json_name = "condition"];</code>
+     * @return \Google\Type\Expr|null
+     */
+    public function getCondition()
+    {
+        return $this->condition;
+    }
+
+    public function hasCondition()
+    {
+        return isset($this->condition);
+    }
+
+    public function clearCondition()
+    {
+        unset($this->condition);
+    }
+
+    /**
+     * A condition that limits when the binding grants its role. The binding
+     * applies to a permission check only when `condition.expression`, a CEL
+     * expression, evaluates to `true` for that check. A condition never adds
+     * permissions that the role does not have.
+     * A binding without a condition grants its role unconditionally.
+     * The expression can use these variables:
+     * * `request.time` (timestamp): when the check is made, such as
+     *   `request.time < timestamp("2027-01-01T00:00:00Z")`.
+     * * `principal` (string): the identity being checked. For a user or a
+     *   service account it is its unique ID, a lowercase UUID. For a
+     *   federated workload it is
+     *   `sts.cbws.cloud/projects/{project}/workloadIdentityPools/{pool}/subject/{subject}`.
+     * * `resource.name` (string): the full resource name of the resource
+     *   being checked, such as
+     *   `//compute.cbws.cloud/projects/my-project/machines/my-machine`. The
+     *   resource can be the one the policy is on or one under it, so
+     *   `resource.name.startsWith(...)` limits a binding to part of what the
+     *   policy reaches.
+     * * `resource.service` (string): the service part of `resource.name`,
+     *   such as `compute.cbws.cloud`.
+     * * `resource.type` (string): the type of the resource, such as
+     *   `compute.cbws.cloud/Machine`. Empty for a resource whose service does
+     *   not record it.
+     * * `resource.attributes` (map of string to string): facts that the
+     *   resource's service records about it. Empty for a resource whose
+     *   service records none.
+     * * `workload.attributes` (map of string to string): for a federated
+     *   workload, the attributes that its workload identity provider's
+     *   attribute mapping produced. Empty for any other identity, and for a
+     *   check made for a service account that the workload acts as.
+     * Test a map key with `in` before you read it, such as
+     * `"env" in workload.attributes && workload.attributes["env"] == "prod"`.
+     * Reading a key that is not there is an error, and an error denies.
+     * A set refuses with INVALID_ARGUMENT a condition whose expression is
+     * empty, longer than 1024 bytes, does not compile, or does not return
+     * a boolean, and one that sets `location`. `title` is at most 255
+     * characters and `description` at most 1024. An expression that is too
+     * costly to evaluate is refused too.
+     * A policy that is read back includes the condition of each binding that
+     * has one. When a set carries no binding with a condition, the stored
+     * bindings that have one are kept, and the set replaces only the bindings
+     * without one. A client that does not know this field can therefore write
+     * back a policy without removing a condition or the binding it limits.
+     * When a set carries at least one binding with a condition, it replaces
+     * every binding, with or without a condition.
+     *
+     * Generated from protobuf field <code>.google.type.Expr condition = 4 [json_name = "condition"];</code>
+     * @param \Google\Type\Expr $var
+     * @return $this
+     */
+    public function setCondition($var)
+    {
+        GPBUtil::checkMessage($var, \Google\Type\Expr::class);
+        $this->condition = $var;
 
         return $this;
     }
