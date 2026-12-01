@@ -77,6 +77,18 @@ class IAMServiceClient
     }
 
     /**
+     * Updates a service account's display name and description, and returns
+     * the account. Requires `iam.cbws.xyz/ServiceAccount/update` on the
+     * service account.
+     *
+     * @return UnaryCall<\Cbws\Grpc\Iam\V1alpha1\ServiceAccount>
+     */
+    public function UpdateServiceAccount(\Cbws\Grpc\Iam\V1alpha1\UpdateServiceAccountRequest $argument, array $metadata = [], array $options = []): UnaryCall
+    {
+        return $this->transport->unary('/cbws.iam.v1alpha1.IAMService/UpdateServiceAccount', $argument, \Cbws\Grpc\Iam\V1alpha1\ServiceAccount::class, $metadata, $options);
+    }
+
+    /**
      * Deletes a service account and all of its keys. Requires
      * `iam.cbws.xyz/ServiceAccount/delete` on the service account.
      *
