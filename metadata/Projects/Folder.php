@@ -15,8 +15,11 @@ class Folder
         if (static::$is_initialized == true) {
           return;
         }
+        \GPBMetadata\Google\Api\FieldBehavior::initOnce();
+        \GPBMetadata\Google\Api\Resource::initOnce();
+        \GPBMetadata\Google\Protobuf\Timestamp::initOnce();
         $pool->internalAddGeneratedFile(
-            "\x0A\x9C\x02\x0A#cbws/projects/v1alpha1/folder.proto\x12\x16cbws.projects.v1alpha1B\xD4\x01\x0A\x1Acom.cbws.projects.v1alpha1B\x0BFolderProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xA2\x02\x03CPX\xAA\x02\x16Cbws.Projects.V1alpha1\xCA\x02\x1BCbws\\Grpc\\Projects\\V1alpha1\xE2\x02\x19GPBMetadata\\Cbws\\Projects\xEA\x02\x18Cbws::Projects::V1alpha1b\x06proto3"
+            "\x0A\xBA\x05\x0A#cbws/projects/v1alpha1/folder.proto\x12\x16cbws.projects.v1alpha1\x1A\x19google/api/resource.proto\x1A\x1Fgoogle/protobuf/timestamp.proto\"\xDF\x02\x0A\x06Folder\x12\x18\x0A\x04name\x18\x01 \x01(\x09B\x04\xE2A\x01\x03R\x04name\x12\x1D\x0A\x06parent\x18\x02 \x01(\x09B\x05\xE2A\x02\x02\x05R\x06parent\x12'\x0A\x0Cdisplay_name\x18\x03 \x01(\x09B\x04\xE2A\x01\x02R\x0BdisplayName\x12(\x0A\x0Corganization\x18\x04 \x01(\x09B\x04\xE2A\x01\x03R\x0Corganization\x12A\x0A\x0Bcreate_time\x18\x05 \x01(\x0B2\x1A.google.protobuf.TimestampB\x04\xE2A\x01\x03R\x0AcreateTime\x12A\x0A\x0Bupdate_time\x18\x06 \x01(\x0B2\x1A.google.protobuf.TimestampB\x04\xE2A\x01\x03R\x0AupdateTime\x12\x12\x0A\x04etag\x18\x07 \x01(\x09R\x04etag:/\xEAA,\x0A\x18projects.cbws.xyz/Folder\x12\x10folders/{folder}B\xD4\x01\x0A\x1Acom.cbws.projects.v1alpha1B\x0BFolderProtoP\x01Z3github.com/cbws/go-cbws-grpc/cbws/projects/v1alpha1\xA2\x02\x03CPX\xAA\x02\x16Cbws.Projects.V1alpha1\xCA\x02\x1BCbws\\Grpc\\Projects\\V1alpha1\xE2\x02\x19GPBMetadata\\Cbws\\Projects\xEA\x02\x18Cbws::Projects::V1alpha1b\x06proto3"
         , true);
 
         static::$is_initialized = true;

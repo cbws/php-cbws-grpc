@@ -37,8 +37,9 @@ class ProjectsServiceClient
     }
 
     /**
-     * Creates a project in an organization and returns it. Requires
-     * `projects.cbws.xyz/Project/create` on the organization.
+     * Creates a project in an organization, directly or in one of its
+     * folders, and returns it. Requires `projects.cbws.xyz/Project/create` on
+     * the parent, so a grant on a folder is enough to create a project in it.
      *
      * The new project's IAM policy has two bindings: the caller gets the
      * `roles/owner` role, and a CBWS support principal gets the
@@ -55,7 +56,7 @@ class ProjectsServiceClient
 
     /**
      * Lists the projects the caller has `projects.cbws.xyz/Project/get` on,
-     * either on the project itself or on its organization.
+     * on the project itself, on its organization, or on a folder above it.
      *
      * @return UnaryCall<\Cbws\Grpc\Projects\V1alpha1\ListProjectsResponse>
      */
@@ -101,6 +102,21 @@ class ProjectsServiceClient
     public function DeleteProject(\Cbws\Grpc\Projects\V1alpha1\DeleteProjectRequest $argument, array $metadata = [], array $options = []): UnaryCall
     {
         return $this->transport->unary('/cbws.projects.v1alpha1.ProjectsService/DeleteProject', $argument, \Cbws\Grpc\Longrunning\Operation::class, $metadata, $options);
+    }
+
+    /**
+     * Moves a project below another folder, or directly below its
+     * organization. The project stays in the same organization.
+     *
+     * Requires `projects.cbws.xyz/Project/move` on the project and
+     * `projects.cbws.xyz/Project/create` on the destination. Moving a project
+     * changes the policies it inherits, which is why both ends are checked.
+     *
+     * @return UnaryCall<\Cbws\Grpc\Longrunning\Operation>
+     */
+    public function MoveProject(\Cbws\Grpc\Projects\V1alpha1\MoveProjectRequest $argument, array $metadata = [], array $options = []): UnaryCall
+    {
+        return $this->transport->unary('/cbws.projects.v1alpha1.ProjectsService/MoveProject', $argument, \Cbws\Grpc\Longrunning\Operation::class, $metadata, $options);
     }
 
     /**

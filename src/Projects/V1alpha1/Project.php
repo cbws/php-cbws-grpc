@@ -45,6 +45,23 @@ class Project extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>string unique_id = 4 [json_name = "uniqueId", (.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     protected $unique_id = '';
+    /**
+     * The direct parent of the project: its organization, in the form
+     * `organizations/{organization}`, or a folder in it, in the form
+     * `folders/{folder}`. `organization` stays the organization however deep
+     * the folder is. Change it with
+     * [MoveProject][cbws.projects.v1alpha1.ProjectsService.MoveProject].
+     *
+     * Generated from protobuf field <code>string parent = 5 [json_name = "parent", (.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     */
+    protected $parent = '';
+    /**
+     * A checksum of the project, for optimistic concurrency control on
+     * updates and moves.
+     *
+     * Generated from protobuf field <code>string etag = 6 [json_name = "etag"];</code>
+     */
+    protected $etag = '';
 
     /**
      * Constructor.
@@ -63,6 +80,15 @@ class Project extends \Google\Protobuf\Internal\Message
      *           organization's UUID.
      *     @type string $unique_id
      *           The unique and stable ID of the project, a UUID.
+     *     @type string $parent
+     *           The direct parent of the project: its organization, in the form
+     *           `organizations/{organization}`, or a folder in it, in the form
+     *           `folders/{folder}`. `organization` stays the organization however deep
+     *           the folder is. Change it with
+     *           [MoveProject][cbws.projects.v1alpha1.ProjectsService.MoveProject].
+     *     @type string $etag
+     *           A checksum of the project, for optimistic concurrency control on
+     *           updates and moves.
      * }
      */
     public function __construct($data = NULL) {
@@ -176,6 +202,68 @@ class Project extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, True);
         $this->unique_id = $var;
+
+        return $this;
+    }
+
+    /**
+     * The direct parent of the project: its organization, in the form
+     * `organizations/{organization}`, or a folder in it, in the form
+     * `folders/{folder}`. `organization` stays the organization however deep
+     * the folder is. Change it with
+     * [MoveProject][cbws.projects.v1alpha1.ProjectsService.MoveProject].
+     *
+     * Generated from protobuf field <code>string parent = 5 [json_name = "parent", (.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     * @return string
+     */
+    public function getParent()
+    {
+        return $this->parent;
+    }
+
+    /**
+     * The direct parent of the project: its organization, in the form
+     * `organizations/{organization}`, or a folder in it, in the form
+     * `folders/{folder}`. `organization` stays the organization however deep
+     * the folder is. Change it with
+     * [MoveProject][cbws.projects.v1alpha1.ProjectsService.MoveProject].
+     *
+     * Generated from protobuf field <code>string parent = 5 [json_name = "parent", (.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setParent($var)
+    {
+        GPBUtil::checkString($var, True);
+        $this->parent = $var;
+
+        return $this;
+    }
+
+    /**
+     * A checksum of the project, for optimistic concurrency control on
+     * updates and moves.
+     *
+     * Generated from protobuf field <code>string etag = 6 [json_name = "etag"];</code>
+     * @return string
+     */
+    public function getEtag()
+    {
+        return $this->etag;
+    }
+
+    /**
+     * A checksum of the project, for optimistic concurrency control on
+     * updates and moves.
+     *
+     * Generated from protobuf field <code>string etag = 6 [json_name = "etag"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setEtag($var)
+    {
+        GPBUtil::checkString($var, True);
+        $this->etag = $var;
 
         return $this;
     }
