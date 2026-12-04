@@ -115,6 +115,23 @@ class IAMServiceClient
     }
 
     /**
+     * Generates an OpenID Connect ID token for a service account, which proves
+     * the account's identity to a verifier outside CBWS. The token is signed by
+     * `https://accounts.cbws.cloud/`, and a verifier checks it against that
+     * issuer's OIDC discovery document. It does not let its holder call CBWS
+     * APIs as the account.
+     *
+     * Requires `iam.cbws.xyz/ServiceAccount/generateIdToken` on the service
+     * account, unless the caller is that service account.
+     *
+     * @return UnaryCall<\Cbws\Grpc\Iam\V1alpha1\GenerateIdTokenResponse>
+     */
+    public function GenerateIdToken(\Cbws\Grpc\Iam\V1alpha1\GenerateIdTokenRequest $argument, array $metadata = [], array $options = []): UnaryCall
+    {
+        return $this->transport->unary('/cbws.iam.v1alpha1.IAMService/GenerateIdToken', $argument, \Cbws\Grpc\Iam\V1alpha1\GenerateIdTokenResponse::class, $metadata, $options);
+    }
+
+    /**
      * Signs a JWT with one of the service account's system-managed keys, so
      * that it verifies against the account's published key set. Requires
      * `iam.cbws.xyz/ServiceAccount/signJwt` on the service account.
