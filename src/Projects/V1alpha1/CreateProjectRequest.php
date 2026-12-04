@@ -22,9 +22,10 @@ class CreateProjectRequest extends \Google\Protobuf\Internal\Message
      * `//organizations.cloudbear.nl/organizations/{organization}`, or a folder
      * in it, in the form `folders/{folder}` or
      * `//projects.cbws.xyz/folders/{folder}`. A folder that does not exist
-     * fails with NOT_FOUND.
+     * fails with NOT_FOUND. The resource reference names only the
+     * organization type, because it can name one type; a folder is valid too.
      *
-     * Generated from protobuf field <code>string parent = 1 [json_name = "parent", (.google.api.field_behavior) = REQUIRED];</code>
+     * Generated from protobuf field <code>string parent = 1 [json_name = "parent", (.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = {</code>
      */
     protected $parent = '';
     /**
@@ -57,7 +58,8 @@ class CreateProjectRequest extends \Google\Protobuf\Internal\Message
      *           `//organizations.cloudbear.nl/organizations/{organization}`, or a folder
      *           in it, in the form `folders/{folder}` or
      *           `//projects.cbws.xyz/folders/{folder}`. A folder that does not exist
-     *           fails with NOT_FOUND.
+     *           fails with NOT_FOUND. The resource reference names only the
+     *           organization type, because it can name one type; a folder is valid too.
      *     @type string $name
      *           Required. The ID of the project, without the `projects/` prefix, such
      *           as `my-project`. It is unique across CBWS and cannot be changed. It is
@@ -80,9 +82,10 @@ class CreateProjectRequest extends \Google\Protobuf\Internal\Message
      * `//organizations.cloudbear.nl/organizations/{organization}`, or a folder
      * in it, in the form `folders/{folder}` or
      * `//projects.cbws.xyz/folders/{folder}`. A folder that does not exist
-     * fails with NOT_FOUND.
+     * fails with NOT_FOUND. The resource reference names only the
+     * organization type, because it can name one type; a folder is valid too.
      *
-     * Generated from protobuf field <code>string parent = 1 [json_name = "parent", (.google.api.field_behavior) = REQUIRED];</code>
+     * Generated from protobuf field <code>string parent = 1 [json_name = "parent", (.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = {</code>
      * @return string
      */
     public function getParent()
@@ -96,9 +99,10 @@ class CreateProjectRequest extends \Google\Protobuf\Internal\Message
      * `//organizations.cloudbear.nl/organizations/{organization}`, or a folder
      * in it, in the form `folders/{folder}` or
      * `//projects.cbws.xyz/folders/{folder}`. A folder that does not exist
-     * fails with NOT_FOUND.
+     * fails with NOT_FOUND. The resource reference names only the
+     * organization type, because it can name one type; a folder is valid too.
      *
-     * Generated from protobuf field <code>string parent = 1 [json_name = "parent", (.google.api.field_behavior) = REQUIRED];</code>
+     * Generated from protobuf field <code>string parent = 1 [json_name = "parent", (.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = {</code>
      * @param string $var
      * @return $this
      */
