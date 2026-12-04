@@ -15,10 +15,8 @@ class Product
         if (static::$is_initialized == true) {
           return;
         }
-        \GPBMetadata\Google\Api\FieldBehavior::initOnce();
-        \GPBMetadata\Google\Type\Money::initOnce();
         $pool->internalAddGeneratedFile(
-            "\x0A\xBF\x04\x0A#cbws/billing/v1alpha1/product.proto\x12\x15cbws.billing.v1alpha1\x1A\x17google/type/money.proto\"\xD3\x01\x0A\x11PricingExpression\x12'\x0A\x0Cpricing_unit\x18\x01 \x01(\x09B\x04\xE2A\x01\x02R\x0BpricingUnit\x121\x0A\x11conversion_factor\x18\x02 \x01(\x01B\x04\xE2A\x01\x02R\x10conversionFactor\x12;\x0A\x05tiers\x18\x03 \x03(\x0B2\x1F.cbws.billing.v1alpha1.TierRateB\x04\xE2A\x01\x02R\x05tiers\x12%\x0A\x0Bmetric_unit\x18\x04 \x01(\x09B\x04\xE2A\x01\x03R\x0AmetricUnit\"l\x0A\x08TierRate\x12'\x0A\x0Cstart_amount\x18\x01 \x01(\x01B\x04\xE2A\x01\x01R\x0BstartAmount\x127\x0A\x0Aunit_price\x18\x02 \x01(\x0B2\x12.google.type.MoneyB\x04\xE2A\x01\x02R\x09unitPriceB\x9B\x01\x0A\x19com.cbws.billing.v1alpha1B\x0CProductProtoP\x01\xA2\x02\x03CBX\xAA\x02\x15Cbws.Billing.V1alpha1\xCA\x02\x1ACbws\\Grpc\\Billing\\V1alpha1\xE2\x02\x18GPBMetadata\\Cbws\\Billing\xEA\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
+            "\x0A\xE2\x01\x0A#cbws/billing/v1alpha1/product.proto\x12\x15cbws.billing.v1alpha1B\x9B\x01\x0A\x19com.cbws.billing.v1alpha1B\x0CProductProtoP\x01\xA2\x02\x03CBX\xAA\x02\x15Cbws.Billing.V1alpha1\xCA\x02\x1ACbws\\Grpc\\Billing\\V1alpha1\xE2\x02\x18GPBMetadata\\Cbws\\Billing\xEA\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
         , true);
 
         static::$is_initialized = true;

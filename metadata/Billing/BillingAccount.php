@@ -15,8 +15,11 @@ class BillingAccount
         if (static::$is_initialized == true) {
           return;
         }
+        \GPBMetadata\Google\Api\FieldBehavior::initOnce();
+        \GPBMetadata\Google\Api\Resource::initOnce();
+        \GPBMetadata\Google\Protobuf\Timestamp::initOnce();
         $pool->internalAddGeneratedFile(
-            "\x0A\xF1\x01\x0A+cbws/billing/v1alpha1/billing_account.proto\x12\x15cbws.billing.v1alpha1B\xA2\x01\x0A\x19com.cbws.billing.v1alpha1B\x13BillingAccountProtoP\x01\xA2\x02\x03CBX\xAA\x02\x15Cbws.Billing.V1alpha1\xCA\x02\x1ACbws\\Grpc\\Billing\\V1alpha1\xE2\x02\x18GPBMetadata\\Cbws\\Billing\xEA\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
+            "\x0A\xC1\x05\x0A+cbws/billing/v1alpha1/billing_account.proto\x12\x15cbws.billing.v1alpha1\x1A\x19google/api/resource.proto\x1A\x1Fgoogle/protobuf/timestamp.proto\"\x91\x03\x0A\x0EBillingAccount\x12\x18\x0A\x04name\x18\x01 \x01(\x09B\x04\xE2A\x01\x03R\x04name\x12\x1C\x0A\x06parent\x18\x02 \x01(\x09B\x04\xE2A\x01\x03R\x06parent\x12'\x0A\x0Cdisplay_name\x18\x03 \x01(\x09B\x04\xE2A\x01\x02R\x0BdisplayName\x12A\x0A\x0Bcreate_time\x18\x05 \x01(\x0B2\x1A.google.protobuf.TimestampB\x04\xE2A\x01\x03R\x0AcreateTime\x12A\x0A\x0Bupdate_time\x18\x06 \x01(\x0B2\x1A.google.protobuf.TimestampB\x04\xE2A\x01\x03R\x0AupdateTime\x12\x16\x0A\x03uid\x18\x07 \x01(\x09B\x04\xE2A\x01\x03R\x03uid\x12\x18\x0A\x04etag\x18\x08 \x01(\x09B\x04\xE2A\x01\x01R\x04etag:f\xEAAc\x0A!billing.cbws.cloud/BillingAccount\x12>organizations/{organization}/billingAccounts/{billing_account}B\xA2\x01\x0A\x19com.cbws.billing.v1alpha1B\x13BillingAccountProtoP\x01\xA2\x02\x03CBX\xAA\x02\x15Cbws.Billing.V1alpha1\xCA\x02\x1ACbws\\Grpc\\Billing\\V1alpha1\xE2\x02\x18GPBMetadata\\Cbws\\Billing\xEA\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
         , true);
 
         static::$is_initialized = true;

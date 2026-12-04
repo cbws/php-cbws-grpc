@@ -15,8 +15,11 @@ class BillingInfo
         if (static::$is_initialized == true) {
           return;
         }
+        \GPBMetadata\Google\Api\FieldBehavior::initOnce();
+        \GPBMetadata\Google\Api\Resource::initOnce();
+        \GPBMetadata\Google\Protobuf\Timestamp::initOnce();
         $pool->internalAddGeneratedFile(
-            "\x0A\xEB\x01\x0A(cbws/billing/v1alpha1/billing_info.proto\x12\x15cbws.billing.v1alpha1B\x9F\x01\x0A\x19com.cbws.billing.v1alpha1B\x10BillingInfoProtoP\x01\xA2\x02\x03CBX\xAA\x02\x15Cbws.Billing.V1alpha1\xCA\x02\x1ACbws\\Grpc\\Billing\\V1alpha1\xE2\x02\x18GPBMetadata\\Cbws\\Billing\xEA\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
+            "\x0A\xEF\x05\x0A(cbws/billing/v1alpha1/billing_info.proto\x12\x15cbws.billing.v1alpha1\x1A\x19google/api/resource.proto\x1A\x1Fgoogle/protobuf/timestamp.proto\"\xC5\x03\x0A\x0BBillingInfo\x12\x18\x0A\x04name\x18\x01 \x01(\x09B\x04\xE2A\x01\x03R\x04name\x12S\x0A\x0Fbilling_account\x18\x02 \x01(\x09B*\xE2A\x01\x02\xFAA#\x0A!billing.cbws.cloud/BillingAccountR\x0EbillingAccount\x12A\x0A\x0Bcreate_time\x18\x03 \x01(\x0B2\x1A.google.protobuf.TimestampB\x04\xE2A\x01\x03R\x0AcreateTime\x12A\x0A\x0Bupdate_time\x18\x04 \x01(\x0B2\x1A.google.protobuf.TimestampB\x04\xE2A\x01\x03R\x0AupdateTime\x12\x18\x0A\x04etag\x18\x05 \x01(\x09B\x04\xE2A\x01\x01R\x04etag:\xA6\x01\xEAA\xA2\x01\x0A\x1Ebilling.cbws.cloud/BillingInfo\x12(organizations/{organization}/billingInfo\x12\x1Cfolders/{folder}/billingInfo\x12\x1Eprojects/{project}/billingInfo*\x0BbillingInfo2\x0BbillingInfoB\x9F\x01\x0A\x19com.cbws.billing.v1alpha1B\x10BillingInfoProtoP\x01\xA2\x02\x03CBX\xAA\x02\x15Cbws.Billing.V1alpha1\xCA\x02\x1ACbws\\Grpc\\Billing\\V1alpha1\xE2\x02\x18GPBMetadata\\Cbws\\Billing\xEA\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
         , true);
 
         static::$is_initialized = true;
