@@ -132,6 +132,19 @@ class ComputeServiceClient
     }
 
     /**
+     * Changes the fields of a machine that the update mask names. Only
+     * `service_account` can be changed, and only while the machine is stopped.
+     * The operation is finished when it is returned, and its response is the
+     * updated machine.
+     *
+     * @return UnaryCall<\Cbws\Grpc\Longrunning\Operation>
+     */
+    public function UpdateMachine(\Cbws\Grpc\Compute\V1alpha1\UpdateMachineRequest $argument, array $metadata = [], array $options = []): UnaryCall
+    {
+        return $this->transport->unary('/cbws.compute.v1alpha1.ComputeService/UpdateMachine', $argument, \Cbws\Grpc\Longrunning\Operation::class, $metadata, $options);
+    }
+
+    /**
      * Deletes a machine and its disk.
      *
      * @return UnaryCall<\Cbws\Grpc\Longrunning\Operation>

@@ -103,6 +103,10 @@ class Machine extends \Google\Protobuf\Internal\Message
      * to the permission on the machine. The account may live in another project, provided that
      * project's owner allows the Compute service agent of the machine's project to generate access
      * tokens for it.
+     * After create, it is changed with UpdateMachine, which needs
+     * `compute.cbws.cloud/Machine/setServiceAccount` on the machine and refuses with
+     * `FAILED_PRECONDITION` unless the machine is stopped. Clearing it needs no permission on the
+     * account the machine ran as.
      *
      * Generated from protobuf field <code>string service_account = 18 [json_name = "serviceAccount", (.google.api.field_behavior) = OPTIONAL];</code>
      */
@@ -175,6 +179,10 @@ class Machine extends \Google\Protobuf\Internal\Message
      *           to the permission on the machine. The account may live in another project, provided that
      *           project's owner allows the Compute service agent of the machine's project to generate access
      *           tokens for it.
+     *           After create, it is changed with UpdateMachine, which needs
+     *           `compute.cbws.cloud/Machine/setServiceAccount` on the machine and refuses with
+     *           `FAILED_PRECONDITION` unless the machine is stopped. Clearing it needs no permission on the
+     *           account the machine ran as.
      *     @type int $state
      *           The current state of the machine. Unset when the request's read mask
      *           leaves out `status`.
@@ -490,6 +498,10 @@ class Machine extends \Google\Protobuf\Internal\Message
      * to the permission on the machine. The account may live in another project, provided that
      * project's owner allows the Compute service agent of the machine's project to generate access
      * tokens for it.
+     * After create, it is changed with UpdateMachine, which needs
+     * `compute.cbws.cloud/Machine/setServiceAccount` on the machine and refuses with
+     * `FAILED_PRECONDITION` unless the machine is stopped. Clearing it needs no permission on the
+     * account the machine ran as.
      *
      * Generated from protobuf field <code>string service_account = 18 [json_name = "serviceAccount", (.google.api.field_behavior) = OPTIONAL];</code>
      * @return string
@@ -511,6 +523,10 @@ class Machine extends \Google\Protobuf\Internal\Message
      * to the permission on the machine. The account may live in another project, provided that
      * project's owner allows the Compute service agent of the machine's project to generate access
      * tokens for it.
+     * After create, it is changed with UpdateMachine, which needs
+     * `compute.cbws.cloud/Machine/setServiceAccount` on the machine and refuses with
+     * `FAILED_PRECONDITION` unless the machine is stopped. Clearing it needs no permission on the
+     * account the machine ran as.
      *
      * Generated from protobuf field <code>string service_account = 18 [json_name = "serviceAccount", (.google.api.field_behavior) = OPTIONAL];</code>
      * @param string $var
